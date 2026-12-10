@@ -1,4 +1,6 @@
 # %%
+from pathlib import Path
+
 import joblib
 from sklearn.metrics import f1_score
 from sklearn.pipeline import Pipeline
@@ -18,9 +20,12 @@ from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import accuracy_score, confusion_matrix
 
+DATA_DIR = Path(__file__).resolve().parent
+ARTIFACT_DIR = DATA_DIR.parent / "backend"
+
 # %%
 # Preview the raw CSV to find where the student records begin.
-df = pd.read_csv("Student data.csv", header=None)
+df = pd.read_csv(DATA_DIR / "Student data.csv", header=None)
 df.head(30)
 
 # %%
@@ -34,7 +39,7 @@ columns = [
 ]
 
 df = pd.read_csv(
-    "Student data.csv",
+    DATA_DIR / "Student data.csv",
     skiprows=24,
     names=columns,
     na_values="?"
@@ -45,7 +50,7 @@ df.head()
 # %%
 # Check the dataset dimensions, column types, and non-null counts.
 print(df.shape)
-print(df.info())
+df.info()
 
 
 # %%
@@ -171,7 +176,7 @@ print(y_test_tensor.shape)
 torch.manual_seed(42)
 
 model = nn.Sequential(
-    nn.Linear(41, 32),
+    nn.Linear(X_train_tensor.shape[1], 32),
     nn.ReLU(),
     nn.Linear(32, 16),
     nn.ReLU(),
@@ -458,8 +463,9 @@ for i in range(5):
 
 # %%
 # Save the selected model's weights and the fitted preprocessor for reuse.
-torch.save(best_model.state_dict(), "model.pth")
-joblib.dump(preprocessor, "preprocessor.pkl")
+ARTIFACT_DIR.mkdir(exist_ok=True)
+torch.save(best_model.state_dict(), ARTIFACT_DIR / "model.pth")
+joblib.dump(preprocessor, ARTIFACT_DIR / "preprocessor.pkl")
 
 # %%
 # Apply the fitted preprocessor to one raw student row and compare the prediction with its label.

@@ -1,6 +1,10 @@
-pandas 
+pandas
 ipykernel
 numpy
-torch 
-sklearn
+torch
+scikit-learn==1.10.0
+joblib
 matplotlib
+fastapi
+uvicorn
+sqlalchemy
