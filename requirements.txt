@@ -1,0 +1,6 @@
+pandas 
+ipykernel
+numpy
+torch 
+sklearn
+matplotlib
